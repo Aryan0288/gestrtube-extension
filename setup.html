@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GestrTube Setup & Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            padding: 40px;
+            text-align: center;
+            background: #0f0f0f;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            margin: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ff0000;
+            margin-top: 0;
+        }
+
+        button {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 18px 36px;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .success {
+            color: #4CAF50;
+            display: none;
+            margin-top: 20px;
+        }
+
+        .guide-section {
+            text-align: left;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .step-icon {
+            font-size: 1.5rem;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .step-text h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .step-text p {
+            margin: 5px 0 0;
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        .highlight {
+            color: #ff0000;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>GestrTube Setup</h1>
+        <p>Complete the setup to enable hands-free scrolling on YouTube.</p>
+
+        <button id="requestBtn">Allow Camera Access</button>
+
+        <div id="success" class="success">
+            <h2>✅ Permission Granted!</h2>
+            <p>Refresh your YouTube tab and you're ready to go.</p>
+        </div>
+
+        <div class="guide-section">
+            <h2>How to Gesture</h2>
+
+            <div class="step">
+                <div class="step-icon">🖐️</div>
+                <div class="step-text">
+                    <h3>Show Your Hand</h3>
+                    <p>Hold your hand up clearly in front of the camera (about 1-2 feet away). Keep your palm facing the
+                        camera.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">⬆️</div>
+                <div class="step-text">
+                    <h3>Swipe UP (Next Video)</h3>
+                    <p>Quickly move your hand <span class="highlight">from bottom to top</span>. The red indicator on
+                        YouTube will say "Next Short".</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-icon">⬇️</div>
+                <div class="step-text">
+                    <h3>Swipe DOWN (Previous)</h3>
+                    <p>Quickly move your hand <span class="highlight">from top to bottom</span>. The indicator will show
+                        "Previous Short".</p>
+                </div>
+            </div>
+
+            <div class="step" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;">
+                <div class="step-icon">💡</div>
+                <div class="step-text">
+                    <h3>Pro Tip</h3>
+                    <p>Make the movement deliberate but quick. The system waits for about 1 second between scrolls to
+                        prevent accidental double-skipping.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="setup.js"></script>
+</body>
+
+</html>

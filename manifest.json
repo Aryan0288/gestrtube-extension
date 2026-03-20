@@ -1,0 +1,55 @@
+{
+    "manifest_version": 3,
+    "name": "GestrTube Universal",
+    "version": "1.3.0",
+    "description": "Control YouTube Shorts with hand gestures.",
+    "permissions": [
+        "storage",
+        "offscreen",
+        "tabs"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'self';"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "mediapipe_hands.js",
+                "mediapipe_camera_utils.js",
+                "hands_solution_packed_assets_loader.js",
+                "hands_solution_wasm_bin.js",
+                "hands_solution_wasm_bin.wasm",
+                "hands_solution_simd_wasm_bin.js",
+                "hands_solution_simd_wasm_bin.wasm",
+                "hands_solution_packed_assets.data",
+                "hands.binarypb",
+                "hand_landmark_lite.tflite",
+                "setup.html"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

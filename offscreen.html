@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>GestrTube Engine</title>
+</head>
+
+<body>
+    <video id="video" width="640" height="480" autoplay playsinline style="display:none"></video>
+
+    <!--
+        mediapipe_hands.js is the FULL @mediapipe/hands 0.4 bundle
+        (copied from node_modules). It exposes the global `Hands` class.
+        All WASM / binary assets are loaded at runtime via chrome.runtime.getURL()
+        (see locateFile in offscreen.js) – no CDN calls needed.
+    -->
+    <script src="mediapipe_hands.js"></script>
+
+    <!-- Main gesture engine -->
+    <script src="offscreen.js"></script>
+</body>
+
+</html>

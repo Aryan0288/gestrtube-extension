@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+
+        :root {
+            --primary: #FF0000;
+            --bg: #0f0f0f;
+            --text: #ffffff;
+            --card-bg: #1e1e1e;
+        }
+
+        body {
+            width: 300px;
+            padding: 20px;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .status-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        /* Modern Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+        }
+
+        .info-section {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            opacity: 0.8;
+            width: 100%;
+        }
+
+        .gesture-hint {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        .gesture-icon {
+            font-size: 1.2rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>GestrTube</h1>
+            <p>Scroll with your hands</p>
+        </div>
+
+        <div class="status-card">
+            <div class="toggle-container">
+                <span>Enable Gestures</span>
+                <label class="switch">
+                    <input type="checkbox" id="gestureToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div id="statusMessage" style="font-size: 0.8rem; color: #aaa;">
+                Camera access required
+            </div>
+        </div>
+
+        <div class="info-section">
+            <strong>How to use:</strong>
+            <div class="gesture-hint">
+                <span class="gesture-icon">👋</span>
+                <span>Show your hand to the camera</span>
+            </div>
+            <div class="gesture-hint">
+                <span class="gesture-icon">☝️</span>
+                <span>Swipe up for next short</span>
+            </div>
+            <div class="gesture-hint">
+                <span class="gesture-icon">👇</span>
+                <span>Swipe down for previous</span>
+            </div>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
