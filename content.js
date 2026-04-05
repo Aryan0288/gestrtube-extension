@@ -3,20 +3,8 @@
 //  Handles: gesture messages → YouTube Shorts navigation + visual feedback
 // =============================================================================
 
-console.log('%c [GestrTube] ✓ Content script loaded', 'background:#000;color:#00ff00;font-size:13px;padding:4px 8px;border-radius:3px;');
-
 // ── Message listener ──────────────────────────────────────────────────────────
 chrome.runtime.onMessage.addListener((message) => {
-
-    if (message.action === 'DEBUG_LOG') {
-        const msg = message.message || '';
-        if (msg.includes('ENGINE_PING')) { } // silenced – too noisy
-        else if (msg.includes('HAND_STATUS')) console.log('%c [GestrTube] 👋 Hand detected', 'color:#4caf50;font-weight:bold;');
-        else if (msg.includes('GESTURE_TRIGGERED')) console.log('%c [GestrTube] ' + msg, 'background:#1565c0;color:#fff;padding:3px 6px;border-radius:3px;');
-        else if (msg.includes('ERROR') || msg.includes('FAIL') || msg.includes('CRITICAL')) console.error('[GestrTube]', msg);
-        return;
-    }
-
     if (message.action === 'GESTURE_DETECTED') {
         onGesture(message.direction);
     }
@@ -29,11 +17,6 @@ function onGesture(direction) {
     if (navLocked) return;
 
     const isNext = direction === 'UP';   // swipe hand UP → next short (content scrolls down)
-
-    console.log(
-        `%c [GestrTube] ${isNext ? '▼ NEXT' : '▲ PREV'}`,
-        `background:${isNext ? '#00897b' : '#e53935'};color:#fff;font-size:15px;font-weight:700;padding:6px 12px;border-radius:4px;`
-    );
 
     showGestureOverlay(isNext);
 
@@ -76,7 +59,6 @@ function navigateShorts(isNext) {
         const btn = document.querySelector(sel);
         if (btn) {
             btn.click();
-            console.log('[GestrTube] ✓ Nav button:', sel);
             return true;
         }
     }
@@ -93,7 +75,6 @@ function navigateShorts(isNext) {
         const el = document.querySelector(sel);
         if (el && el.scrollHeight > el.clientHeight) {
             el.scrollBy({ top: isNext ? el.clientHeight : -el.clientHeight, behavior: 'smooth' });
-            console.log('[GestrTube] ✓ Scrolled container:', sel);
             return true;
         }
     }
@@ -108,7 +89,6 @@ function navigateShorts(isNext) {
         ['keydown', 'keyup'].forEach(type =>
             shortsRoot.dispatchEvent(new KeyboardEvent(type, { key, code: key, bubbles: true, cancelable: true }))
         );
-        console.log('[GestrTube] ✓ Key dispatched to ytd-shorts:', key);
         return true;
     }
 

@@ -21,6 +21,7 @@ const videoElement = document.getElementById('video');
 let totalFramesSent = 0;
 let totalResultsReceived = 0;
 let isAIReady = false;
+
 let isProcessing = false;
 
 // ── Gesture state ─────────────────────────────────────────────────────────────
@@ -75,7 +76,7 @@ function getWeightedVelocity() {
 async function initAI() {
     let attempts = 0;
     while (typeof Hands === 'undefined' && attempts < 30) {
-        bgLog(`AI_BOOT: Waiting for Hands class... (${++attempts}/30)`);
+        attempts++;
         await new Promise(r => setTimeout(r, 500));
     }
     if (typeof Hands === 'undefined') {
@@ -95,10 +96,8 @@ async function initAI() {
             minTrackingConfidence: 0.3
         });
         hands.onResults(onHandResults);
-        bgLog('AI_STATUS: Engine ready.');
         return true;
     } catch (e) {
-        bgLog('AI_INIT_FAIL: ' + e.message);
         return false;
     }
 }
@@ -121,7 +120,6 @@ function onHandResults(results) {
 
     // First frame after hand appears – just seed the buffer
     if (posBuffer.length === 0) {
-        bgLog('HAND_STATUS: DETECTED');
         posBuffer.push(handY);
         return;
     }
@@ -155,8 +153,6 @@ function onHandResults(results) {
 
     // ── Fire once confirmed ───────────────────────────────────────────────────
     if (intentFrameCount >= INTENT_FRAMES_NEEDED) {
-        bgLog(`GESTURE_TRIGGERED: ${frameDir} (vel=${velocity.toFixed(4)}) — cooldown 4 s`);
-
         chrome.runtime.sendMessage({
             action: 'GESTURE_DETECTED',
             direction: frameDir
@@ -170,14 +166,12 @@ function onHandResults(results) {
 
         setTimeout(() => {
             gestureCooldown = false;
-            bgLog('COOLDOWN: Done — ready for next gesture');
         }, COOLDOWN_MS);
     }
 }
 
 // ── Frame send loop (~30 fps) ─────────────────────────────────────────────────
 async function startFrameLoop() {
-    bgLog('PIPELINE: Frame loop starting at ~30 fps...');
     while (true) {
         if (hands && videoElement.readyState >= 2 && !isProcessing) {
             try {
@@ -186,7 +180,6 @@ async function startFrameLoop() {
                 await hands.send({ image: videoElement });
             } catch (e) {
                 isProcessing = false;
-                bgLog('RECOVERING: ' + e.message);
                 await new Promise(r => setTimeout(r, 1500));
             }
         }
@@ -197,10 +190,10 @@ async function startFrameLoop() {
 // ── Boot ──────────────────────────────────────────────────────────────────────
 async function start() {
     bgLog('BOOT: Initialising...');
+    bgLog('BOOT: Initialising...');
     const ok = await initAI();
     if (!ok) { bgLog('BOOT_FAIL: Aborting.'); return; }
 
-    bgLog('CAMERA: Requesting stream...');
     try {
         const stream = await navigator.mediaDevices.getUserMedia({
             video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 30 }, facingMode: 'user' }
@@ -208,11 +201,19 @@ async function start() {
         videoElement.srcObject = stream;
         await videoElement.play();
         bgLog('CAMERA: Live. Starting loop.');
+        bgLog('CAMERA: Live. Starting loop.');
         startFrameLoop();
     } catch (err) {
         bgLog('CAMERA_ERROR: ' + err.name + ' – ' + err.message);
     }
 }
+
+// ── Health monitor ────────────────────────────────────────────────────────────
+setInterval(() => {
+    bgLog(`ENGINE_PING Sent=${totalFramesSent} Recv=${totalResultsReceived} AIReady=${isAIReady}`);
+}, 5000);
+
+window.onerror = (msg) => bgLog('FATAL_ERR: ' + msg);
 
 // ── Health monitor ────────────────────────────────────────────────────────────
 setInterval(() => {

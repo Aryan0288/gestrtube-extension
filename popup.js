@@ -11,7 +11,7 @@ function setStatus(text, color) {
 function refreshYouTubeStatus() {
     chrome.tabs.query({ url: '*://*.youtube.com/*' }, (tabs) => {
         if (tabs.length > 0) {
-            setStatus('Active — detecting gestures', '#4CAF50');
+            setStatus('Active detecting gestures', '#4CAF50');
         } else {
             setStatus('Open YouTube to use', '#FF9800');
         }
@@ -42,7 +42,6 @@ toggle.addEventListener('change', async (e) => {
             });
 
         } catch (err) {
-            console.error('[GestrTube Popup] Permission error:', err);
             setStatus('Camera permission denied', '#f44336');
             toggle.checked = false;
 

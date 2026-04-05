@@ -16,8 +16,6 @@ async function requestCamera() {
 
         requestBtn.style.display = 'none';
         successDiv.style.display = 'block';
-
-        console.log('Setup: Camera test successful');
     } catch (e) {
         alert('Error: ' + e.message);
     }

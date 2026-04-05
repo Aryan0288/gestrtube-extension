@@ -16,11 +16,8 @@ async function createOffscreen() {
             reasons:       ['USER_MEDIA'],
             justification: 'Camera access for hand gesture recognition'
         });
-        console.log('[BG] Offscreen document created – camera ON');
     } catch (err) {
-        if (!err.message.includes('Only a single offscreen document')) {
-            console.error('[BG] createOffscreen failed:', err);
-        }
+        if (err.message.includes('Only a single offscreen document')) return;
     }
 }
 
@@ -29,9 +26,8 @@ async function closeOffscreen() {
         const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
         if (contexts.length === 0) return; // already closed
         await chrome.offscreen.closeDocument();
-        console.log('[BG] Offscreen document closed – camera OFF');
     } catch (err) {
-        console.error('[BG] closeOffscreen failed:', err);
+        // Offscreen close failed — non-critical
     }
 }
 
@@ -57,7 +53,6 @@ async function syncCamera() {
         await createOffscreen();
     } else {
         await closeOffscreen();
-        console.log('[BG] No YouTube tab open – camera paused');
     }
 }
 
@@ -81,8 +76,6 @@ function broadcast(message) {
 
 // ── Message handler ───────────────────────────────────────────────────────────
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    console.log('[BG RECEIVED]:', message.action, message.message || '');
-
     if (message.action === 'START_GESTURES') {
         chrome.storage.local.set({ gesturesEnabled: true }, async () => {
             await syncCamera();

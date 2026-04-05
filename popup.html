@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
 
@@ -126,8 +127,11 @@
             border-radius: 8px;
         }
 
+        /* Emoji must not use Outfit — it has no color emoji glyphs (shows boxes / junk). */
         .gesture-icon {
             font-size: 1.2rem;
+            line-height: 1;
+            font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", emoji, sans-serif;
         }
 
         .btn {
