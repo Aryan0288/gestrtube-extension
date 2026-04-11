@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GestrTube Setup & Guide</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', system-ui, sans-serif;
             padding: 40px;
             text-align: center;
             background: #0f0f0f;
@@ -66,12 +68,34 @@
         }
 
         .step-icon {
-            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #fff;
             background: rgba(255, 0, 0, 0.1);
             padding: 10px;
             border-radius: 12px;
-            min-width: 40px;
-            text-align: center;
+            min-width: 48px;
+            min-height: 48px;
+            box-sizing: border-box;
+        }
+
+        .step-icon svg {
+            display: block;
+        }
+
+        .success h2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 0;
+        }
+
+        .success h2 svg {
+            flex-shrink: 0;
         }
 
         .step-text h3 {
@@ -100,7 +124,10 @@
         <button id="requestBtn">Allow Camera Access</button>
 
         <div id="success" class="success">
-            <h2>✅ Permission Granted!</h2>
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4CAF50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Permission Granted!</span>
+            </h2>
             <p>Refresh your YouTube tab and you're ready to go.</p>
         </div>
 
@@ -108,7 +135,9 @@
             <h2>How to Gesture</h2>
 
             <div class="step">
-                <div class="step-icon">🖐️</div>
+                <div class="step-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V8a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v6"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v10"/><path d="M10 9V5a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v12"/><path d="M18 11c0-1-1-2-2-2h-2l-2-2-2 2H8c-1 0-2 1-2 2v7c0 1 1 2 2 2h8c1 0 2-1 2-2v-2"/></svg>
+                </div>
                 <div class="step-text">
                     <h3>Show Your Hand</h3>
                     <p>Hold your hand up clearly in front of the camera (about 1-2 feet away). Keep your palm facing the
@@ -117,7 +146,9 @@
             </div>
 
             <div class="step">
-                <div class="step-icon">⬆️</div>
+                <div class="step-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+                </div>
                 <div class="step-text">
                     <h3>Swipe UP (Next Video)</h3>
                     <p>Quickly move your hand <span class="highlight">from bottom to top</span>. The red indicator on
@@ -126,7 +157,9 @@
             </div>
 
             <div class="step">
-                <div class="step-icon">⬇️</div>
+                <div class="step-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+                </div>
                 <div class="step-text">
                     <h3>Swipe DOWN (Previous)</h3>
                     <p>Quickly move your hand <span class="highlight">from top to bottom</span>. The indicator will show
@@ -135,7 +168,9 @@
             </div>
 
             <div class="step" style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 12px;">
-                <div class="step-icon">💡</div>
+                <div class="step-icon" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                </div>
                 <div class="step-text">
                     <h3>Pro Tip</h3>
                     <p>Make the movement deliberate but quick. The system waits for about 1 second between scrolls to
